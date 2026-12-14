@@ -1,6 +1,6 @@
 import { BESTDORI_API } from "@/config";
 import { type DownloadCacheOptions, downloader } from "@/storage/downloader";
-import type { BestdoriEventFullRaw, BestdoriEventsAllRaw, BestdoriTopPointsRaw, PointsQueryParams } from "@/types/bestdori";
+import type { BestdoriEventFullRaw, BestdoriEventPassthrough, BestdoriEventsAllRaw, BestdoriTopPointsRaw, PointsQueryParams } from "@/types/bestdori";
 import type { Chart } from "@/types/bestdori/chart";
 import type { MusicDataResponse } from "@/types/bestdori/songs";
 
@@ -31,6 +31,14 @@ const buildTopPointsUrl = (params: Pick<PointsQueryParams, "server" | "eventId" 
  */
 export const fetchBestdoriEvents = async (deps: BestdoriDownloaderLike = downloader): Promise<BestdoriEventsAllRaw> =>
     deps.downloadCache<BestdoriEventsAllRaw>(buildEventsUrl());
+
+/** Fetches Bestdori's `events/all.6.json` verbatim, for re-serving in Bestdori's own shape. */
+export const fetchBestdoriEventsAll6 = async (deps: BestdoriDownloaderLike = downloader): Promise<Record<string, BestdoriEventPassthrough>> =>
+    deps.downloadCache<Record<string, BestdoriEventPassthrough>>(toBestdoriUrl("events/all.6.json"));
+
+/** Fetches Bestdori's `events/{eventId}.json` verbatim, for re-serving in Bestdori's own shape. */
+export const fetchBestdoriEventDetail = async (eventId: number, deps: BestdoriDownloaderLike = downloader): Promise<BestdoriEventPassthrough> =>
+    deps.downloadCache<BestdoriEventPassthrough>(toBestdoriUrl(`events/${eventId}.json`));
 
 /**
  * Fetches full Bestdori event details (all.5.json) with per-event expanded objects.
