@@ -22,6 +22,17 @@ export interface BestdoriEventFullRaw {
     endAt?: Array<string | null>;
 }
 
+/**
+ * Bestdori 活动 JSON（`all.6.json` 的单项或 `{id}.json`）原样透传；只改写下列分服字段，其余字段保持 Bestdori 原值。
+ * Bestdori event JSON passed through verbatim; only the per-server fields below are rewritten.
+ */
+export type BestdoriEventPassthrough = Record<string, unknown> & {
+    eventName?: Array<string | null>;
+    startAt?: Array<string | null>;
+    endAt?: Array<string | null>;
+    musics?: Array<unknown[] | null>;
+};
+
 export type EventListResponse = Record<string, EventListItem>;
 
 export interface EventListItem {

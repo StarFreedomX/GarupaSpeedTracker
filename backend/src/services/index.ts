@@ -1,7 +1,7 @@
 /** Barrel re-export file for all service modules. */
 export { eventInfoService } from "@/services/eventInfoService";
 export { eventRankingService } from "@/services/eventRankingService";
-export { getEventList } from "@/services/eventsService";
+export { getBestdoriCompatibleEvent, getBestdoriCompatibleEventList, getEventList } from "@/services/eventsService";
 export { garupaService } from "@/services/garupaService";
 export { monthlyRankingInfoService } from "@/services/monthlyRankingInfoService";
 export { monthlyRankingService } from "@/services/monthlyRankingService";
